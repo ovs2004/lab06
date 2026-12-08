@@ -1,0 +1,110 @@
+Starting Docker CIS & Image Security Audit
+==========================================
+Detected platform: macOS
+Using docker-bench-security image: lab06/docker-bench-security:1.6.0
+Reports will be saved to: ./audit_reports/
+
+Running Trivy scan for lab06/docker-bench-security:1.6.0...
+2026-12-04T23:16:00+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T23:16:00+03:00	INFO	[secret] Secret scanning is enabled
+2026-12-04T23:16:00+03:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-04T23:16:00+03:00	INFO	[secret] Please see https://trivy.dev/docs/v0.69/guide/scanner/secret#recommendation for faster secret detection
+2026-12-04T23:16:01+03:00	INFO	Detected OS	family="alpine" version="3.18.12"
+2026-12-04T23:16:01+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.18" repository="3.18" pkg_num=33
+2026-12-04T23:16:01+03:00	INFO	Number of language-specific files	num=0
+2026-12-04T23:16:01+03:00	WARN	This OS version is no longer supported by the distribution	family="alpine" version="3.18.12"
+2026-12-04T23:16:01+03:00	WARN	The vulnerability detection may be insufficient because security updates are not provided
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Saved to: ./audit_reports/json/docker-bench-security-trivy.json
+
+Scanning lab images for vulnerabilities...
+
+=== Trivy scan for nginx:alpine ===
+2026-12-04T23:16:01+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T23:16:01+03:00	INFO	[secret] Secret scanning is enabled
+2026-12-04T23:16:01+03:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-04T23:16:01+03:00	INFO	[secret] Please see https://trivy.dev/docs/v0.69/guide/scanner/secret#recommendation for faster secret detection
+2026-12-04T23:16:01+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-04T23:16:01+03:00	WARN	This OS version is not on the EOL list	family="alpine" version="3.24"
+2026-12-04T23:16:01+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=72
+2026-12-04T23:16:01+03:00	INFO	Number of language-specific files	num=0
+2026-12-04T23:16:01+03:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.69/guide/scanner/vulnerability#severity-selection for details.
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Saved to: ./audit_reports/json/nginx-alpine-trivy.json
+
+=== Trivy scan for python:3.11-alpine ===
+2026-12-04T23:16:01+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T23:16:01+03:00	INFO	[secret] Secret scanning is enabled
+2026-12-04T23:16:01+03:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-04T23:16:01+03:00	INFO	[secret] Please see https://trivy.dev/docs/v0.69/guide/scanner/secret#recommendation for faster secret detection
+2026-12-04T23:16:04+03:00	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-04T23:16:04+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-04T23:16:04+03:00	WARN	This OS version is not on the EOL list	family="alpine" version="3.24"
+2026-12-04T23:16:04+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=38
+2026-12-04T23:16:04+03:00	INFO	Number of language-specific files	num=1
+2026-12-04T23:16:04+03:00	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-04T23:16:04+03:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.69/guide/scanner/vulnerability#severity-selection for details.
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Saved to: ./audit_reports/json/python-3.11-alpine-trivy.json
+
+=== Trivy scan for postgres:16-alpine ===
+2026-12-04T23:16:04+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-04T23:16:04+03:00	INFO	[secret] Secret scanning is enabled
+2026-12-04T23:16:04+03:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-04T23:16:04+03:00	INFO	[secret] Please see https://trivy.dev/docs/v0.69/guide/scanner/secret#recommendation for faster secret detection
+2026-12-04T23:16:06+03:00	INFO	Detected OS	family="alpine" version="3.24.1"
+2026-12-04T23:16:06+03:00	WARN	This OS version is not on the EOL list	family="alpine" version="3.24"
+2026-12-04T23:16:06+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=45
+2026-12-04T23:16:06+03:00	INFO	Number of language-specific files	num=1
+2026-12-04T23:16:06+03:00	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-04T23:16:06+03:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.69/guide/scanner/vulnerability#severity-selection for details.
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.69.3
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Saved to: ./audit_reports/json/postgres-16-alpine-trivy.json
+
+macOS detected – Docker Desktop (Apple Silicon) environment
+Due to Docker Desktop limitations, docker-bench-security may fail to start CIS host audit.
+Use the Trivy image scans above for lab purposes and run full CIS Docker Benchmark on a Linux VM/WSL host.
+
+
+Converting Trivy JSON reports to XLSX/ODT formats...
+✓ Saved to XLSX: ./audit_reports/xlsx/postgres-16-alpine-trivy.xlsx
+✓ Saved to ODT: ./audit_reports/odt/postgres-16-alpine-trivy.odt
+✓ Saved to XLSX: ./audit_reports/xlsx/nginx-alpine-trivy.xlsx
+✓ Saved to ODT: ./audit_reports/odt/nginx-alpine-trivy.odt
+✓ Saved to XLSX: ./audit_reports/xlsx/python-3.11-alpine-trivy.xlsx
+✓ Saved to ODT: ./audit_reports/odt/python-3.11-alpine-trivy.odt
+✓ Saved to XLSX: ./audit_reports/xlsx/docker-bench-security-trivy.xlsx
+✓ Saved to ODT: ./audit_reports/odt/docker-bench-security-trivy.odt
+
+==========================================
+Audit complete!
+Reports directory structure:
+   ./audit_reports/
+   ├── json/          (Trivy JSON outputs)
+   ├── text/          (CIS audit text outputs)
+   ├── xlsx/          (Excel spreadsheets)
+   └── odt/           (OpenDocument Text files)
+
+For CIS Docker Benchmark details, see:
+https://www.cisecurity.org/benchmark/docker
+

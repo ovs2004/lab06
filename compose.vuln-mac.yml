@@ -1,0 +1,31 @@
+services:
+  vulnerable-web:
+    command: ["nginx", "-g", "daemon off;"]
+    volumes:
+      - ./config/nginx.vuln-mac.conf:/etc/nginx/nginx.conf:rw
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  debug-shell:
+    ports: !reset []
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        apk add --no-cache openssh-server openssh-keygen
+        mkdir -p /run/sshd
+        ssh-keygen -A
+        echo 'root:password' | chpasswd
+        exec /usr/sbin/sshd -D -e -p 22222 \
+          -o PermitRootLogin=yes -o PasswordAuthentication=yes
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'test -s /run/sshd.pid && kill -0 "$$(cat /run/sshd.pid)"'
+      interval: 3s
+      timeout: 3s
+      retries: 40

@@ -1,0 +1,17 @@
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:15001:5000"
+  insecure-db:
+    ports: !override
+      - "127.0.0.1:15433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "vulnuser", "-d", "vulnapp"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  vulnerable-web:
+    ports: !override
+      - "127.0.0.1:18081:8080"
+    volumes:
+      - ./config/nginx.mac.conf:/etc/nginx/nginx.conf:ro
